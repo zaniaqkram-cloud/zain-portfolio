@@ -61,7 +61,7 @@ export default function Hero() {
       {/* Hero Content */}
       <div className="relative z-20 flex flex-col items-center justify-center h-full text-center px-4 sm:px-6">
 
-        <span className="blur-in text-[10px] sm:text-xs text-white/60 uppercase tracking-[0.3em] mb-6 sm:mb-8">
+        <span className="blur-in text-[10px] sm:text-xs text-grey-50/60 uppercase tracking-[0.3em] mb-6 sm:mb-8">
           COLLECTION '26
         </span>
 
@@ -69,7 +69,7 @@ export default function Hero() {
           <RevealText as="span" duration={0.7}>Zain Akram</RevealText>
         </h1>
 
-        <p className="blur-in text-sm sm:text-base md:text-lg text-white/60 mb-3 sm:mb-4">
+        <p className="blur-in text-sm sm:text-base md:text-lg text-grey-50/60 mb-3 sm:mb-4">
           A{" "}
           <span
             key={roleIndex}
@@ -80,7 +80,7 @@ export default function Hero() {
           for all your brand needs.
         </p>
 
-        <p className="blur-in text-xs sm:text-sm md:text-base text-white/60 max-w-xs sm:max-w-md mb-10 sm:mb-12">
+        <p className="blur-in text-xs sm:text-sm md:text-base text-grey-50/60 max-w-xs sm:max-w-md mb-10 sm:mb-12">
           Designing seamless digital interactions by focusing on the unique
           nuances which bring systems to life.
         </p>

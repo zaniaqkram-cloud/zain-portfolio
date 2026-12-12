@@ -99,7 +99,7 @@ export default function SelectedWorks() {
                 <div className="absolute inset-0 halftone opacity-20 mix-blend-multiply" />
                 {/* Hover overlay */}
                 <div className="absolute inset-0 bg-bg/70 opacity-0 group-hover:opacity-100 backdrop-blur-lg transition-all duration-500 flex items-center justify-center">
-                  <span className="relative rounded-full px-6 py-2 text-sm text-white overflow-hidden">
+                  <span className="relative rounded-full px-6 py-2 text-sm text-grey-50 overflow-hidden">
                     <span className="absolute inset-0 accent-gradient animate-gradient-shift" style={{ backgroundSize: "200% 200%" }} />
                     <span className="relative">
                       View —{" "}

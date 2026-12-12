@@ -47,7 +47,7 @@ export default function Navbar() {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-4 md:pt-6 px-4">
       <div
-        className={`inline-flex items-center rounded-full backdrop-blur-md border border-white/10 bg-surface px-2 py-2 transition-shadow duration-300 ${scrolled ? "shadow-md shadow-black/10" : ""
+        className={`inline-flex items-center rounded-full backdrop-blur-md border border-grey-50/10 bg-surface px-2 py-2 transition-shadow duration-300 ${scrolled ? "shadow-md shadow-black/10" : ""
           }`}
       >
         {/* Logo */}
@@ -56,7 +56,7 @@ export default function Navbar() {
           onMouseEnter={playHover}
           className="group relative w-10 h-10 rounded-full p-[1px] transition-transform duration-300 hover:scale-110 shrink-0"
           style={{
-            background: "linear-gradient(90deg, #42040A 0%, #A80A19 100%)",
+            background: "linear-gradient(90deg, var(--red-900) 0%, var(--red-500) 75%, var(--orange-500) 100%)",
           }}
         >
           <span className="flex items-center justify-center w-full h-full rounded-full bg-bg overflow-hidden">

@@ -3,12 +3,82 @@
 @tailwind utilities;
 
 :root {
+  /* Semantic theme tokens */
   --bg: 0 0% 4%;
-  --surface: 0 0% 8%;
-  --text: 0 0% 96%;
-  --muted: 0 0% 53%;
+  --surface: 0 0% 9%;
+  --text: 0 0% 92%;
+  --muted: 0 0% 47%;
   --stroke: 0 0% 12%;
-  --accent: 0 0% 96%;
+  --accent: 0 0% 92%;
+
+  /* Primary (red 50-900) */
+  --red-50: #f6e7e8;
+  --red-100: #e4b3b8;
+  --red-200: #d78e95;
+  --red-300: #c55b65;
+  --red-400: #b93b47;
+  --red-500: #a80a19;
+  --red-600: #990917;
+  --red-700: #770712;
+  --red-800: #5c060e;
+  --red-900: #47040b;
+
+  --red-50-rgb: 246 231 232;
+  --red-100-rgb: 228 179 184;
+  --red-200-rgb: 215 142 149;
+  --red-300-rgb: 197 91 101;
+  --red-400-rgb: 185 59 71;
+  --red-500-rgb: 168 10 25;
+  --red-600-rgb: 153 9 23;
+  --red-700-rgb: 119 7 18;
+  --red-800-rgb: 92 6 14;
+  --red-900-rgb: 71 4 11;
+
+  /* Secondary (Orange 50-900) */
+  --orange-50: #fdefe9;
+  --orange-100: #f8ceba;
+  --orange-200: #f4b699;
+  --orange-300: #f0946a;
+  --orange-400: #ed804d;
+  --orange-500: #e86021;
+  --orange-600: #d3571e;
+  --orange-700: #a54417;
+  --orange-800: #803512;
+  --orange-900: #61280e;
+
+  --orange-50-rgb: 253 239 233;
+  --orange-100-rgb: 248 206 186;
+  --orange-200-rgb: 244 182 153;
+  --orange-300-rgb: 240 148 106;
+  --orange-400-rgb: 237 128 77;
+  --orange-500-rgb: 232 96 33;
+  --orange-600-rgb: 211 87 30;
+  --orange-700-rgb: 165 68 23;
+  --orange-800-rgb: 128 53 18;
+  --orange-900-rgb: 97 40 14;
+
+  /* Neutral (grey 50-900) */
+  --grey-50: #ebebeb;
+  --grey-100: #c1c1c1;
+  --grey-200: #a3a3a3;
+  --grey-300: #787878;
+  --grey-400: #5e5e5e;
+  --grey-500: #363636;
+  --grey-600: #313131;
+  --grey-700: #262626;
+  --grey-800: #1e1e1e;
+  --grey-900: #171717;
+
+  --grey-50-rgb: 235 235 235;
+  --grey-100-rgb: 193 193 193;
+  --grey-200-rgb: 163 163 163;
+  --grey-300-rgb: 120 120 120;
+  --grey-400-rgb: 94 94 94;
+  --grey-500-rgb: 54 54 54;
+  --grey-600-rgb: 49 49 49;
+  --grey-700-rgb: 38 38 38;
+  --grey-800-rgb: 30 30 30;
+  --grey-900-rgb: 23 23 23;
 }
 
 * {
@@ -31,11 +101,11 @@ body {
 }
 
 .accent-gradient {
-  background: linear-gradient(135deg, #42040A 0%, #A80A19 100%);
+  background: linear-gradient(135deg, var(--red-900) 0%, var(--red-500) 75%, var(--orange-500) 100%);
 }
 
 .accent-gradient-text {
-  background: linear-gradient(135deg, #42040A 0%, #A80A19 100%);
+  background: linear-gradient(135deg, var(--red-900) 0%, var(--red-500) 75%, var(--orange-500) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

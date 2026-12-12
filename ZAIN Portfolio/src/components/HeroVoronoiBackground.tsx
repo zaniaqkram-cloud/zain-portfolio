@@ -57,12 +57,12 @@ export default function HeroVoronoiBackground() {
   const offsetY = (ORIGINAL_H * scale - vh) / 2;
 
   return (
-    <div className="bg-[#73060E] w-full h-full">
+    <div className="bg-red-700 w-full h-full">
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 50% 35%, rgba(102, 2, 2, 1), transparent 60%)",
+            "radial-gradient(circle at 50% 35%, var(--red-800), transparent 60%)",
         }}
       />
 

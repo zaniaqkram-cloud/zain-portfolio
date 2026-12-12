@@ -87,7 +87,7 @@ export default function VoronoiCell({
   const glareBackground = useTransform(
     [glareX, glareY],
     ([gx, gy]: number[]) =>
-      `radial-gradient(circle at ${gx}% ${gy}%, rgba(207, 2, 2, 0.45), transparent 65%)`,
+      `radial-gradient(circle at ${gx}% ${gy}%, rgb(var(--red-500-rgb) / 0.45), transparent 65%)`,
   );
 
   const strokeOpacity = useSpring(0, springValues);
@@ -238,10 +238,10 @@ export default function VoronoiCell({
               x2="100%"
               y2="100%"
             >
-              <stop offset="0%" stopColor="white" stopOpacity="0.04" />
-              <stop offset="30%" stopColor="white" stopOpacity="0.12" />
-              <stop offset="70%" stopColor="white" stopOpacity="0.04" />
-              <stop offset="100%" stopColor="white" stopOpacity="0.10" />
+              <stop offset="0%" stopColor="var(--grey-50)" stopOpacity="0.04" />
+              <stop offset="30%" stopColor="var(--grey-50)" stopOpacity="0.12" />
+              <stop offset="70%" stopColor="var(--grey-50)" stopOpacity="0.04" />
+              <stop offset="100%" stopColor="var(--grey-50)" stopOpacity="0.10" />
             </linearGradient>
           </defs>
 
@@ -265,7 +265,7 @@ export default function VoronoiCell({
           <path
             d={cell.d}
             transform={t}
-            fill="rgba(10, 0, 1, 0.2)"
+            fill="rgb(var(--red-900-rgb) / 0.22)"
             stroke={`url(#cell-stroke-${cell.id})`}
             strokeWidth="1"
             filter={`url(#cell-shadow-${cell.id})`}
@@ -275,7 +275,7 @@ export default function VoronoiCell({
             d={cell.d}
             transform={t}
             fill="none"
-            stroke="rgba(255, 255, 255, 0.2)"
+            stroke="rgb(var(--grey-50-rgb) / 0.2)"
             strokeWidth="1.5"
             style={{ opacity: strokeOpacity }}
           />

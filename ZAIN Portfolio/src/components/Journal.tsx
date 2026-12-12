@@ -94,7 +94,7 @@ export default function Journal() {
                 alt={entry.title}
                 className="w-12 h-12 rounded-full object-cover shrink-0"
               />
-              <span className="flex-1 text-sm md:text-base text-text-primary group-hover:text-white transition-colors">
+              <span className="flex-1 text-sm md:text-base text-text-primary group-hover:text-grey-50 transition-colors">
                 {entry.title}
               </span>
               <div className="flex items-center gap-4 text-xs text-muted shrink-0">

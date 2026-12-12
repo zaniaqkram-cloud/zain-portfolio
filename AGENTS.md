@@ -25,6 +25,15 @@ App entry: `src/main.tsx` → `App.tsx`. A `LoadingScreen` component gates the e
 
 No test, format, or CI tooling exists.
 
+## Color System (Locked)
+
+All UI colors must come exclusively from the locked design tokens defined in `ZAIN Portfolio/src/index.css` and `ZAIN Portfolio/tailwind.config.js`:
+
+- **Primary (`red` 50–900):** `50: #f6e7e8`, `100: #e4b3b8`, `200: #d78e95`, `300: #c55b65`, `400: #b93b47`, `500: #a80a19`, `600: #990917`, `700: #770712`, `800: #5c060e`, `900: #47040b`
+- **Secondary (`Orange` 50–900, Tailwind `orange-*`):** `50: #fdefe9`, `100: #f8ceba`, `200: #f4b699`, `300: #f0946a`, `400: #ed804d`, `500: #e86021`, `600: #d3571e`, `700: #a54417`, `800: #803512`, `900: #61280e`
+- **Neutral (`grey` 50–900):** `50: #ebebeb`, `100: #c1c1c1`, `200: #a3a3a3`, `300: #787878`, `400: #5e5e5e`, `500: #363636`, `600: #313131`, `700: #262626`, `800: #1e1e1e`, `900: #171717`
+- **Rules:** Use semantic tokens (`bg`, `surface`, `text-primary`, `muted`, `stroke`), scale tokens (`red-*`, `orange-*`, `grey-*`), or `.accent-gradient` / `.accent-gradient-text` (`red-900` → `red-500` → `orange-500`). Never introduce gold, yellow/amber, green, blue, or arbitrary unapproved hex/RGB colors.
+
 ## Quirks
 
 - `react-router-dom` v7 is in `dependencies` but **unused** in any source file.

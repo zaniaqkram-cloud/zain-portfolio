@@ -44,31 +44,31 @@ const portfolioItems = [
 
 export default function VisualPlayground() {
   return (
-    <section className="bg-[#0a0a0a] py-20 md:py-32 overflow-hidden relative">
+    <section className="bg-bg py-20 md:py-32 overflow-hidden relative">
       {/* Header Area */}
       <div className="flex flex-col items-center text-center px-4 mb-16 relative z-10">
         {/* Eyebrow / Label */}
         <div className="flex items-center gap-4 mb-6">
-          <div className="w-8 h-px bg-white/20" />
-          <span className="text-[10px] sm:text-xs text-white/50 uppercase tracking-[0.3em]">
+          <div className="w-8 h-px bg-grey-50/20" />
+          <span className="text-[10px] sm:text-xs text-grey-50/50 uppercase tracking-[0.3em]">
             Explorations
           </span>
-          <div className="w-8 h-px bg-white/20" />
+          <div className="w-8 h-px bg-grey-50/20" />
         </div>
 
         {/* Main Title */}
-        <h2 className="text-4xl md:text-5xl lg:text-6xl font-body font-light text-white mb-6">
+        <h2 className="text-4xl md:text-5xl lg:text-6xl font-body font-light text-grey-50 mb-6">
           Visual <span className="font-display italic">Playground</span>
         </h2>
 
         {/* Description */}
-        <p className="text-sm md:text-base text-white/60 max-w-[500px] leading-relaxed mb-10">
+        <p className="text-sm md:text-base text-grey-50/60 max-w-[500px] leading-relaxed mb-10">
           A curated gallery of ongoing creative explorations, interface concepts,
           and visual design systems.
         </p>
 
         {/* CTA Button */}
-        <button className="group relative inline-flex items-center gap-2 rounded-full text-xs sm:text-sm px-6 py-3 text-white transition-all duration-300 hover:scale-105 overflow-hidden border border-white/20 hover:border-white/40 bg-black">
+        <button className="group relative inline-flex items-center gap-2 rounded-full text-xs sm:text-sm px-6 py-3 text-grey-50 transition-all duration-300 hover:scale-105 overflow-hidden border border-grey-50/20 hover:border-grey-50/40 bg-black">
           <span className="relative flex items-center gap-2">
             Explore Projects ↓
           </span>
@@ -78,7 +78,7 @@ export default function VisualPlayground() {
       {/* 3D Circular Gallery Area */}
       <div className="relative h-[450px] md:h-[600px] w-full">
         {/* Gradient overlay to smoothly fade the gallery into the background */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent z-10 pointer-events-none opacity-50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-bg via-transparent to-transparent z-10 pointer-events-none opacity-50" />
 
         <CircularGallery
           items={portfolioItems}

@@ -80,7 +80,7 @@ export default function LoadingScreen({ onComplete }: Props) {
           className="h-full accent-gradient transition-transform duration-100 origin-left"
           style={{
             transform: `scaleX(${count / 100})`,
-            boxShadow: "0 0 8px rgba(137, 170, 204, 0.35)",
+            boxShadow: "0 0 8px rgb(var(--orange-500-rgb) / 0.35)",
           }}
         />
       </div>

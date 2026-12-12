@@ -78,8 +78,8 @@ export default function Process() {
               <h3 className="text-lg font-body font-medium text-text-primary mb-2">
                 {step.title}
               </h3>
-              {/* Changed text-muted to text-neutral-300 font-normal for higher readability and standard weight */}
-              <p className="text-sm text-neutral-300 font-normal leading-relaxed">
+              {/* High-readability neutral grey body text */}
+              <p className="text-sm text-grey-100 font-normal leading-relaxed">
                 {step.description}
               </p>
               {i < steps.length - 1 && (

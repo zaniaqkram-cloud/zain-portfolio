@@ -58,7 +58,7 @@ export const CometCard = ({
     const glareBackground = useTransform(
         [glareX, glareY],
         ([gx, gy]: number[]) =>
-            `radial-gradient(circle at ${gx}% ${gy}%, rgba(255,255,255,0.25), transparent 60%)`
+            `radial-gradient(circle at ${gx}% ${gy}%, rgb(var(--grey-50-rgb) / 0.25), transparent 60%)`
     );
 
     function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
