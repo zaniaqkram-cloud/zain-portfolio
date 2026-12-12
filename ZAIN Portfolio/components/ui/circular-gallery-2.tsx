@@ -61,9 +61,12 @@ interface CircularGalleryProps extends React.HTMLAttributes<HTMLDivElement> {
    OGL Helper Utilities
 ----------------------------------- */
 
-function debounce(func: (...args: any[]) => void, wait: number) {
-  let timeout: NodeJS.Timeout;
-  return function (this: any, ...args: any[]) {
+function debounce<TArgs extends unknown[]>(
+  func: (...args: TArgs) => void,
+  wait: number,
+) {
+  let timeout: ReturnType<typeof setTimeout>;
+  return function (this: unknown, ...args: TArgs) {
     clearTimeout(timeout);
     timeout = setTimeout(() => func.apply(this, args), wait);
   };
@@ -74,10 +77,12 @@ function lerp(p1: number, p2: number, t: number) {
 }
 
 function autoBind(instance: object) {
-  const proto = Object.getPrototypeOf(instance);
+  const proto = Object.getPrototypeOf(instance) as Record<string, unknown>;
+  const record = instance as Record<string, unknown>;
   Object.getOwnPropertyNames(proto).forEach((key) => {
-    if (key !== "constructor" && typeof (instance as any)[key] === "function") {
-      (instance as any)[key] = (instance as any)[key].bind(instance);
+    const val = record[key];
+    if (key !== "constructor" && typeof val === "function") {
+      record[key] = (val as (...args: unknown[]) => unknown).bind(instance);
     }
   });
 }
@@ -445,10 +450,15 @@ class Media {
     if (screen) this.screen = screen;
     if (viewport) {
       this.viewport = viewport;
-      if ((this.plane.program.uniforms as any).uViewportSizes) {
-        (
-          this.plane.program.uniforms as any
-        ).uViewportSizes.value = [this.viewport.width, this.viewport.height];
+      const uniforms = this.plane.program.uniforms as Record<
+        string,
+        { value: unknown } | undefined
+      >;
+      if (uniforms.uViewportSizes) {
+        uniforms.uViewportSizes.value = [
+          this.viewport.width,
+          this.viewport.height,
+        ];
       }
     }
 
@@ -474,7 +484,13 @@ class Media {
 class App {
   container: HTMLElement;
   scrollSpeed: number;
-  scroll: { ease: number; current: number; target: number; last: number };
+  scroll: {
+    ease: number;
+    current: number;
+    target: number;
+    last: number;
+    position?: number;
+  };
   onCheckDebounce: () => void;
 
   renderer!: Renderer;
@@ -619,7 +635,7 @@ class App {
     if (!this.isDown) return;
     const x = "touches" in e ? e.touches[0].clientX : e.clientX;
     const distance = (this.start - x) * (this.scrollSpeed * 0.025);
-    this.scroll.target = (this.scroll as any).position + distance;
+    this.scroll.target = (this.scroll.position ?? 0) + distance;
   }
 
   onTouchUp() {
@@ -628,7 +644,8 @@ class App {
   }
 
   onWheel(e: WheelEvent) {
-    const delta = e.deltaY || (e as any).wheelDelta || e.detail;
+    const delta =
+      e.deltaY || (e as WheelEvent & { wheelDelta?: number }).wheelDelta || e.detail;
     this.scroll.target += (delta > 0 ? this.scrollSpeed : -this.scrollSpeed) * 0.2;
     this.onCheckDebounce();
   }
