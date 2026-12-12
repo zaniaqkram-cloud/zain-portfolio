@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useMotionValue, useTransform, motion } from "framer-motion";
 import { voronoiCells } from "./voronoiCells";
 import VoronoiCell from "./VoronoiCell";
+import Velaris from "@/components/ui/velaris";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -57,31 +58,12 @@ export default function HeroVoronoiBackground() {
   const offsetY = (ORIGINAL_H * scale - vh) / 2;
 
   return (
-    <div className="bg-red-700 w-full h-full">
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(circle at 50% 35%, var(--red-800), transparent 60%)",
-        }}
+    <div className="relative bg-black w-full h-full min-h-[100dvh]">
+      <Velaris
+        bg="#000000"
+        colors={["#a80a19", "#5c060e", "#e86021", "#47040b"]}
+        className="absolute inset-0 h-full min-h-[100dvh] w-full"
       />
-
-      <svg
-        className="absolute inset-0 w-full h-full pointer-events-none"
-        style={{ opacity: 0.025, mixBlendMode: "overlay" }}
-        aria-hidden="true"
-      >
-        <filter id="bg-noise">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.65"
-            numOctaves="3"
-            stitchTiles="stitch"
-          />
-          <feColorMatrix type="saturate" values="0" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#bg-noise)" />
-      </svg>
 
       <div className="absolute inset-0">
         {voronoiCells.map((cell) => (
