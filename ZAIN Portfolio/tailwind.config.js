@@ -61,8 +61,13 @@ export default {
         "scroll-down": "scroll-down 1.5s ease-in-out infinite",
         "role-fade-in": "role-fade-in 0.4s ease-out",
         "gradient-shift": "gradient-shift 6s ease infinite",
+        "shard-drift": "shard-drift 22s ease-in-out infinite alternate",
       },
       keyframes: {
+        "shard-drift": {
+          "0%": { transform: "translate3d(0, 0, 0) rotate(0deg)" },
+          "100%": { transform: "translate3d(0, -18px, 0) rotate(0.35deg)" },
+        },
         "scroll-down": {
           "0%": { transform: "translateY(-100%)" },
           "100%": { transform: "translateY(200%)" },

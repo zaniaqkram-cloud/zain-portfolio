@@ -1,39 +1,14 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { useMotionValue, useTransform, motion } from "framer-motion";
-import { voronoiCells } from "./voronoiCells";
-import VoronoiCell from "./VoronoiCell";
+import FacetGlassShards from "./FacetGlassShards";
 import VelarisHeroBackground from "@/components/velaris-hero/VelarisHeroBackground";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const ORIGINAL_W = 1920;
-const ORIGINAL_H = 1080;
-const CANVAS_CENTER_X = ORIGINAL_W / 2;
-const CANVAS_CENTER_Y = ORIGINAL_H / 2;
-
 export default function HeroVoronoiBackground() {
-  const [vw, setVw] = useState(window.innerWidth);
-  const [vh, setVh] = useState(window.innerHeight);
-
   const scrollProgress = useMotionValue(0);
-
-  useEffect(() => {
-    let timer: ReturnType<typeof setTimeout>;
-    const handler = () => {
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        setVw(window.innerWidth);
-        setVh(window.innerHeight);
-      }, 80);
-    };
-    window.addEventListener("resize", handler);
-    return () => {
-      window.removeEventListener("resize", handler);
-      clearTimeout(timer);
-    };
-  }, []);
 
   useEffect(() => {
     const hero = document.querySelector("#hero");
@@ -53,10 +28,6 @@ export default function HeroVoronoiBackground() {
 
   const overlayOpacity = useTransform(scrollProgress, [0.35, 1], [0, 1]);
 
-  const scale = Math.max(vw / ORIGINAL_W, vh / ORIGINAL_H);
-  const offsetX = (ORIGINAL_W * scale - vw) / 2;
-  const offsetY = (ORIGINAL_H * scale - vh) / 2;
-
   return (
     <div className="relative bg-black w-full h-full min-h-[100dvh]">
       <VelarisHeroBackground
@@ -64,22 +35,7 @@ export default function HeroVoronoiBackground() {
         className="absolute inset-0 h-full min-h-[100dvh] w-full"
       />
 
-      <div className="absolute inset-0">
-        {voronoiCells.map((cell) => (
-          <VoronoiCell
-            key={cell.id}
-            cell={cell}
-            canvasScale={scale}
-            offsetX={offsetX}
-            offsetY={offsetY}
-            viewportW={vw}
-            viewportH={vh}
-            scrollProgress={scrollProgress}
-            canvasCenterX={CANVAS_CENTER_X}
-            canvasCenterY={CANVAS_CENTER_Y}
-          />
-        ))}
-      </div>
+      <FacetGlassShards scrollProgress={scrollProgress} />
 
       <motion.div
         className="absolute inset-0 pointer-events-none"
