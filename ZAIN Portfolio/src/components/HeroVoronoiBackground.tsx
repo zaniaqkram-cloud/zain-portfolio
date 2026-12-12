@@ -60,7 +60,6 @@ export default function HeroVoronoiBackground() {
   return (
     <div className="relative bg-black w-full h-full min-h-[100dvh]">
       <VelarisHeroBackground
-        bg="#000000"
         colors={["#a80a19", "#EB7009", "#e86021", "#A5071C"]}
         className="absolute inset-0 h-full min-h-[100dvh] w-full"
       />

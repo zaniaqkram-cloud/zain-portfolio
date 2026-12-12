@@ -11,15 +11,15 @@ type RGB = [number, number, number];
  * - `pointer-events-none` is baked in so clicks and scroll pass through
  * - no children slot, text, badges or buttons — purely a background
  */
-const DEFAULT_BG = "#000000";
+const DEFAULT_BG = "#770712";
 const DEFAULT_COLORS = ["#a80a19", "#EB7009", "#e86021", "#A5071C"];
 
-const FALLBACK_BG: RGB = [0, 0, 0];
+const FALLBACK_BG: RGB = [0.4667, 0.0275, 0.0706]; // red-700 #770712
 const FALLBACK_COLORS: readonly RGB[] = [
-  [0.6588, 0.0392, 0.098], // red-500   #a80a19
-  [0.3608, 0.0235, 0.0549], // red-800  #EB7009
+  [0.6588, 0.0392, 0.098], // red-500 #a80a19
+  [0.9216, 0.4392, 0.0353], // bright orange #EB7009
   [0.9098, 0.3765, 0.1294], // orange-500 #e86021
-  [0.2784, 0.0157, 0.0431], // red-900  #A5071C
+  [0.6471, 0.0275, 0.1098], // deep red #A5071C
 ];
 
 function hexToRgb(hex: string, fallback: RGB): RGB {
@@ -100,20 +100,27 @@ void main() {
   float n2 = snoise(p * 0.55 + vec2(-t * 0.15, t * 0.25) + n1 * 0.25);
   float n3 = snoise(p * 0.75 + vec2(t * 0.1, -t * 0.2) + n2 * 0.2);
 
-  vec3 col = u_bg;
+  // Seed from the warm backdrop and a deep red instead of pure black, so the
+  // field never collapses into dark smoke where the noise is low.
+  vec3 col = mix(u_bg, u_colors[3], 0.3);
 
   float dist = length(p) * 1.5;
-  float vignette = 1.0 - smoothstep(0.3, 1.2, dist);
+  float vignette = 1.0 - smoothstep(0.38, 1.5, dist);
 
-  col = mix(col, u_colors[0], smoothstep(-0.2, 0.5, n1) * 0.85);
-  col = mix(col, u_colors[1], smoothstep(-0.1, 0.6, n2) * 0.7);
-  col = mix(col, u_colors[2], smoothstep(-0.3, 0.4, n3) * 0.6);
-  col = mix(col, u_colors[3], smoothstep(0.0, 0.7, n1 * n2) * 0.5);
+  col = mix(col, u_colors[0], smoothstep(-0.25, 0.45, n1) * 0.85);
+  col = mix(col, u_colors[1], smoothstep(-0.15, 0.55, n2) * 0.7);
+  col = mix(col, u_colors[2], smoothstep(-0.35, 0.35, n3) * 0.6);
+  col = mix(col, u_colors[3], smoothstep(-0.05, 0.65, n1 * n2) * 0.5);
 
-  float glow = smoothstep(0.8, 0.0, dist) * 0.3;
+  // Restrained centre glow for depth; keeps the headline readable.
+  float glow = smoothstep(0.8, 0.0, dist) * 0.22;
   col += u_colors[1] * glow;
 
-  col = mix(col * 0.2, col, vignette);
+  // Soft falloff: previously col * 0.2 crushed the edges to near-black.
+  col = mix(col * 0.62, col, vignette);
+
+  // Red floor so every region keeps a visible crimson base.
+  col = max(col, u_colors[3] * 0.42);
 
   float grain = fract(sin(dot(uv, vec2(12.9898, 78.233))) * 43758.5453 + u_time);
   col += (grain - 0.5) * u_grain * 0.1;
