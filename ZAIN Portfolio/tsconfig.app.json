@@ -26,5 +26,9 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": [
+    "src/components/velaris-hero/src",
+    "src/components/velaris-hero/vite.config.ts"
+  ]
 }

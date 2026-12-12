@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useMotionValue, useTransform, motion } from "framer-motion";
 import { voronoiCells } from "./voronoiCells";
 import VoronoiCell from "./VoronoiCell";
-import Velaris from "@/components/ui/velaris";
+import VelarisHeroBackground from "@/components/velaris-hero/VelarisHeroBackground";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -59,7 +59,7 @@ export default function HeroVoronoiBackground() {
 
   return (
     <div className="relative bg-black w-full h-full min-h-[100dvh]">
-      <Velaris
+      <VelarisHeroBackground
         bg="#000000"
         colors={["#a80a19", "#5c060e", "#e86021", "#47040b"]}
         className="absolute inset-0 h-full min-h-[100dvh] w-full"

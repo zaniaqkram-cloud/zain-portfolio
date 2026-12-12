@@ -1,6 +1,13 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+    // Standalone `velaris-hero` demo project lives inside src/; never scan its
+    // dependencies or build output.
+    "!./src/components/velaris-hero/node_modules/**",
+    "!./src/components/velaris-hero/dist/**",
+  ],
   theme: {
     extend: {
       fontFamily: {
