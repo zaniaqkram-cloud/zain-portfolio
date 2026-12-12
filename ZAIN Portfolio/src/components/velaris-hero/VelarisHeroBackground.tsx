@@ -12,14 +12,14 @@ type RGB = [number, number, number];
  * - no children slot, text, badges or buttons — purely a background
  */
 const DEFAULT_BG = "#000000";
-const DEFAULT_COLORS = ["#a80a19", "#5c060e", "#e86021", "#47040b"];
+const DEFAULT_COLORS = ["#a80a19", "#EB7009", "#e86021", "#A5071C"];
 
 const FALLBACK_BG: RGB = [0, 0, 0];
 const FALLBACK_COLORS: readonly RGB[] = [
   [0.6588, 0.0392, 0.098], // red-500   #a80a19
-  [0.3608, 0.0235, 0.0549], // red-800  #5c060e
+  [0.3608, 0.0235, 0.0549], // red-800  #EB7009
   [0.9098, 0.3765, 0.1294], // orange-500 #e86021
-  [0.2784, 0.0157, 0.0431], // red-900  #47040b
+  [0.2784, 0.0157, 0.0431], // red-900  #A5071C
 ];
 
 function hexToRgb(hex: string, fallback: RGB): RGB {
