@@ -43,27 +43,27 @@ const SHARD_TINTS: readonly string[] = [
 /* Clear, glossy glass: low tint opacity keeps the warm backdrop visible,
  * while clearcoat and transmission give the panes crisp highlights and depth. */
 const MATERIAL = {
-  opacity: 0.42,
-  transmission: 0.66,
-  thickness: 0.06,
+  opacity: 0.32,
+  transmission: 0.78,
+  thickness: 0.03,
   ior: 1.46,
   attenuationColor: PALETTE.red500,
-  attenuationDistance: 1.2,
-  roughness: 0.11,
+  attenuationDistance: 1.8,
+  roughness: 0.075,
   metalness: 0.02,
   clearcoat: 0.96,
-  clearcoatRoughness: 0.045,
-  iridescence: 0.03,
+  clearcoatRoughness: 0.028,
+  iridescence: 0.015,
   iridescenceIOR: 1.22,
-  iridescenceThickness: [160, 300] as [number, number],
+  iridescenceThickness: [180, 260] as [number, number],
   specularIntensity: 1,
   specularColor: PALETTE.grey50,
-  envMapIntensity: 1.05,
+  envMapIntensity: 1.12,
   emissive: PALETTE.red800,
-  emissiveIntensity: 0.12,
+  emissiveIntensity: 0.08,
   /** Extra sheen while a shard is under the cursor (stays warm, no rainbow). */
-  hoverIridescence: 0.08,
-  hoverEnvMapIntensity: 1.32,
+  hoverIridescence: 0.035,
+  hoverEnvMapIntensity: 1.38,
   glowColor: PALETTE.brightOrange,
 } as const;
 
@@ -83,9 +83,9 @@ const CUT = {
   cornerRadiusPx: 34,
   /** Bevel that catches the key light along each cut. */
   bevelSizePx: 5,
-  bevelThicknessPx: 5,
+  bevelThicknessPx: 3,
   /** Slab thickness of the glass. */
-  depthPx: 23,
+  depthPx: 12,
   /** How often the drifting cut lines are re-tessellated. */
   rebuildHz: 22,
 } as const;
