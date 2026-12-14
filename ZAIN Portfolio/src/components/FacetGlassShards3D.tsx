@@ -33,22 +33,22 @@ const PALETTE = {
 
 /** One tint per shard, in Facet cut-pattern order (cells A → E). */
 const SHARD_TINTS: readonly string[] = [
-  PALETTE.red900,
   PALETTE.red800,
   PALETTE.red700,
   PALETTE.deepRed,
   PALETTE.red500,
+  PALETTE.red800,
 ];
 
 /* Clear, glossy glass: low tint opacity keeps the warm backdrop visible,
  * while clearcoat and transmission give the panes crisp highlights and depth. */
 const MATERIAL = {
-  opacity: 0.48,
-  transmission: 0.58,
-  thickness: 0.12,
+  opacity: 0.42,
+  transmission: 0.66,
+  thickness: 0.06,
   ior: 1.46,
-  attenuationColor: PALETTE.red800,
-  attenuationDistance: 0.72,
+  attenuationColor: PALETTE.red500,
+  attenuationDistance: 1.2,
   roughness: 0.11,
   metalness: 0.02,
   clearcoat: 0.96,
@@ -58,9 +58,9 @@ const MATERIAL = {
   iridescenceThickness: [160, 300] as [number, number],
   specularIntensity: 1,
   specularColor: PALETTE.grey50,
-  envMapIntensity: 0.82,
-  emissive: PALETTE.red900,
-  emissiveIntensity: 0.06,
+  envMapIntensity: 1.05,
+  emissive: PALETTE.red800,
+  emissiveIntensity: 0.12,
   /** Extra sheen while a shard is under the cursor (stays warm, no rainbow). */
   hoverIridescence: 0.08,
   hoverEnvMapIntensity: 1.32,
@@ -70,7 +70,7 @@ const MATERIAL = {
 const LIGHT = {
   key: PALETTE.grey50,
   rim: PALETTE.brightOrange,
-  ground: PALETTE.nearBlack,
+  ground: PALETTE.grey50,
 } as const;
 
 /* ============================================================================
@@ -83,9 +83,9 @@ const CUT = {
   cornerRadiusPx: 34,
   /** Bevel that catches the key light along each cut. */
   bevelSizePx: 5,
-  bevelThicknessPx: 9,
+  bevelThicknessPx: 5,
   /** Slab thickness of the glass. */
-  depthPx: 46,
+  depthPx: 23,
   /** How often the drifting cut lines are re-tessellated. */
   rebuildHz: 22,
 } as const;
@@ -246,7 +246,7 @@ export default function FacetGlassShards3D({
     renderer.setClearColor(PALETTE.black, 0);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = 1.18;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.domElement.className = "block h-full w-full";
     container.appendChild(renderer.domElement);
@@ -263,10 +263,13 @@ export default function FacetGlassShards3D({
     room.dispose();
     scene.environment = envTexture;
 
-    const hemi = new THREE.HemisphereLight(LIGHT.key, LIGHT.ground, 0.28);
+    const hemi = new THREE.HemisphereLight(LIGHT.key, LIGHT.ground, 0.62);
     scene.add(hemi);
 
-    const keyLight = new THREE.DirectionalLight(LIGHT.key, 2.4);
+    const ambient = new THREE.AmbientLight(LIGHT.key, 0.24);
+    scene.add(ambient);
+
+    const keyLight = new THREE.DirectionalLight(LIGHT.key, 3.1);
     keyLight.position.set(-2.6, 3.4, 3.6);
     scene.add(keyLight);
 
@@ -755,7 +758,7 @@ export default function FacetGlassShards3D({
       disposeShards();
       scene.environment = null;
       envTexture.dispose();
-      scene.remove(hemi, keyLight, rimLight);
+      scene.remove(hemi, ambient, keyLight, rimLight);
       renderer.dispose();
       renderer.forceContextLoss();
       renderer.domElement.remove();
