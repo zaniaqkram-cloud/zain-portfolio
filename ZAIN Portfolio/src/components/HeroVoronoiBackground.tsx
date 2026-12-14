@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useMotionValue, useTransform, motion } from "framer-motion";
-import FacetGlassShards from "./FacetGlassShards";
+import FacetGlassShards3D from "./FacetGlassShards3D";
 import VelarisHeroBackground from "@/components/velaris-hero/VelarisHeroBackground";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -35,7 +35,16 @@ export default function HeroVoronoiBackground() {
         className="absolute inset-0 h-full min-h-[100dvh] w-full"
       />
 
-      <FacetGlassShards scrollProgress={scrollProgress} />
+      <FacetGlassShards3D scrollProgress={scrollProgress} />
+
+      {/* Soft black vignette behind the copy so the glass panes stay readable. */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse 62% 58% at 50% 58%, rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0.16) 55%, rgba(0, 0, 0, 0) 78%)",
+        }}
+      />
 
       <motion.div
         className="absolute inset-0 pointer-events-none"
