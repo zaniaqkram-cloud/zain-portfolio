@@ -70,9 +70,9 @@ const LIGHT = {
  * Cut pattern, geometry and camera tuning (all CSS px, scaled per viewport)
  * ========================================================================== */
 const CUT = {
-  /** Visible gap between neighbouring shards. */
+  /** Visible gap between neighbouring shards (upper bound; scales with frame). */
   gapPx: 14,
-  /** Corner rounding of every shard. */
+  /** Corner rounding of every shard (upper bound; scales with frame). */
   cornerRadiusPx: 34,
   /** Bevel that catches the key light along each cut. */
   bevelSizePx: 5,
@@ -83,9 +83,25 @@ const CUT = {
   rebuildHz: 22,
 } as const;
 
+/* Gap and corner rounding are relative to the glass frame, so the cut looks
+ * the same on a phone as on a wide desktop. The values above are the caps. */
+const FRAME_DETAIL = {
+  gapRatio: 0.017,
+  gapMinPx: 6,
+  cornerRatio: 0.03,
+  cornerMinPx: 10,
+} as const;
+
+/* The glass sits inside a margin instead of bleeding to the viewport edges:
+ * ~5.5% each side horizontally, ~8.5% vertically, never less than 16 px. */
+const FRAME_MARGIN = {
+  x: 0.055,
+  y: 0.085,
+  minPx: 16,
+} as const;
+
 const CAMERA_FOV = 30;
 const CAMERA_Z = 3.4;
-const OVERSCAN = 1.18;
 const MAX_TILT = 0.06;
 const DRIFT_Z_PX = 7;
 const DRIFT_ROT = 0.009;
@@ -307,9 +323,18 @@ export default function FacetGlassShards3D({
     let entries: ShardEntry[] = [];
     let shardMeshes: THREE.Object3D[] = [];
     let cells: CellPolygon[] = [];
-    let worldHeight = 1;
-    let worldWidth = 1;
+    /** Full viewport in world units at z = 0 (1 unit == 1 CSS px). */
+    let viewWorldWidth = 1;
+    let viewWorldHeight = 1;
+    /** Inset glass frame in world units; the shards tile this rectangle. */
+    let frameWorldWidth = 1;
+    let frameWorldHeight = 1;
     let worldPerPx = 1;
+    /** Inset glass frame in CSS px, used to align the cursor with the cuts. */
+    const frameCss = { left: 0, top: 0, width: 1, height: 1 };
+    /** Detail sizes for the current frame (CSS px). */
+    let gapPx: number = CUT.gapPx;
+    let cornerRadiusPx: number = CUT.cornerRadiusPx;
 
     const disposeShards = () => {
       for (const entry of entries) {
@@ -325,7 +350,7 @@ export default function FacetGlassShards3D({
     const createShardGeometry = (
       cell: CellPolygon,
     ): { geometry: THREE.ExtrudeGeometry; halfW: number; halfH: number } => {
-      const shape = roundedShape(cell.insetPoints, CUT.cornerRadiusPx * worldPerPx);
+      const shape = roundedShape(cell.insetPoints, cornerRadiusPx * worldPerPx);
       const geometry = new THREE.ExtrudeGeometry(shape, {
         depth: CUT.depthPx * worldPerPx,
         bevelEnabled: true,
@@ -360,15 +385,15 @@ export default function FacetGlassShards3D({
 
     const buildCells = (): CellPolygon[] =>
       buildCellPolygons(
-        worldWidth,
-        worldHeight,
+        frameWorldWidth,
+        frameWorldHeight,
         // The bevel grows the silhouette outward, so account for it to keep
-        // the visible gap at exactly CUT.gapPx.
-        (CUT.gapPx / 2 + CUT.bevelSizePx) * worldPerPx,
+        // the visible gap at exactly gapPx.
+        (gapPx / 2 + CUT.bevelSizePx) * worldPerPx,
         cut.time,
         cut.pointer,
         cut.strength,
-        worldHeight > worldWidth,
+        frameWorldHeight > frameWorldWidth,
         !reduceMotion,
       );
 
@@ -386,8 +411,8 @@ export default function FacetGlassShards3D({
         entry.halfW = halfW;
         entry.halfH = halfH;
         entry.uv = {
-          x: cell.centroid.x / worldWidth + 0.5,
-          y: 0.5 - cell.centroid.y / worldHeight,
+          x: cell.centroid.x / viewWorldWidth + 0.5,
+          y: 0.5 - cell.centroid.y / viewWorldHeight,
         };
         entry.mesh.position.x = cell.centroid.x;
         entry.mesh.position.y = cell.centroid.y;
@@ -404,13 +429,30 @@ export default function FacetGlassShards3D({
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
 
-      worldHeight =
-        2 *
-        CAMERA_Z *
-        Math.tan(THREE.MathUtils.degToRad(CAMERA_FOV / 2)) *
-        OVERSCAN;
-      worldWidth = worldHeight * (width / height);
-      worldPerPx = worldHeight / height;
+      viewWorldHeight =
+        2 * CAMERA_Z * Math.tan(THREE.MathUtils.degToRad(CAMERA_FOV / 2));
+      viewWorldWidth = viewWorldHeight * (width / height);
+      worldPerPx = viewWorldHeight / height;
+
+      // Inset the shard frame on all four sides; the margins stay empty so the
+      // glass never touches (or bleeds past) the viewport edges.
+      const insetX = Math.max(FRAME_MARGIN.minPx, width * FRAME_MARGIN.x);
+      const insetY = Math.max(FRAME_MARGIN.minPx, height * FRAME_MARGIN.y);
+
+      frameCss.left = insetX;
+      frameCss.top = insetY;
+      frameCss.width = Math.max(1, width - insetX * 2);
+      frameCss.height = Math.max(1, height - insetY * 2);
+      frameWorldWidth = frameCss.width * worldPerPx;
+      frameWorldHeight = frameCss.height * worldPerPx;
+
+      const detailSpan = Math.min(frameCss.width, frameCss.height);
+      gapPx = clamp(detailSpan * FRAME_DETAIL.gapRatio, FRAME_DETAIL.gapMinPx, CUT.gapPx);
+      cornerRadiusPx = clamp(
+        detailSpan * FRAME_DETAIL.cornerRatio,
+        FRAME_DETAIL.cornerMinPx,
+        CUT.cornerRadiusPx,
+      );
 
       cells = buildCells();
 
@@ -438,8 +480,8 @@ export default function FacetGlassShards3D({
           tipYSpring: { value: 0, velocity: 0 },
           hoverFactor: 0,
           uv: {
-            x: cell.centroid.x / worldWidth + 0.5,
-            y: 0.5 - cell.centroid.y / worldHeight,
+            x: cell.centroid.x / viewWorldWidth + 0.5,
+            y: 0.5 - cell.centroid.y / viewWorldHeight,
           },
           halfW,
           halfH,
@@ -531,8 +573,16 @@ export default function FacetGlassShards3D({
       previousTime = now;
       const time = now / 1000;
 
-      /* Pointer cut-pattern push, eased so the cuts never snap. */
-      cut.pointer = pointer.active && !reduceMotion ? { x: pointer.x, y: pointer.y } : null;
+      /* Pointer cut-pattern push, eased so the cuts never snap. The cursor is
+       * remapped into the inset glass frame so the cuts react where the glass
+       * actually is. */
+      cut.pointer =
+        pointer.active && !reduceMotion
+          ? {
+              x: (pointer.x * lastWidth - frameCss.left) / frameCss.width,
+              y: (pointer.y * lastHeight - frameCss.top) / frameCss.height,
+            }
+          : null;
       cut.strength = lerp(
         cut.strength,
         cut.pointer ? 1 : 0,
@@ -653,7 +703,7 @@ export default function FacetGlassShards3D({
         );
       }
 
-      root.position.y = -scroll.value * worldHeight * 0.06;
+      root.position.y = -scroll.value * viewWorldHeight * 0.06;
 
       if (inView && !document.hidden) {
         renderer.render(scene, camera);
