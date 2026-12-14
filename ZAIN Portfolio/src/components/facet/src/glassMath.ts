@@ -95,14 +95,24 @@ export function computeCameraZ(viewportH: number, fovDeg = 30): number {
 /**
  * Computes responsive block, nav slab, and shard panel metrics.
  */
+export const GLASS_LAYOUT_MARGIN = {
+  phoneMinPx: 8,
+  desktopXRatio: 0.0275,
+  desktopYRatio: 0.0425,
+} as const;
+
 export function computeLayout(viewportW: number, viewportH: number): LayoutMetrics {
   const safeW = Math.max(viewportW, 320);
   const safeH = Math.max(viewportH, 320);
   const isPhone = safeW < 640;
   const isPortrait = safeH > safeW;
 
-  const sideMargin = isPhone ? 16 : safeW * 0.055;
-  const vertMargin = isPhone ? 16 : safeH * 0.085;
+  const sideMargin = isPhone
+    ? GLASS_LAYOUT_MARGIN.phoneMinPx
+    : safeW * GLASS_LAYOUT_MARGIN.desktopXRatio;
+  const vertMargin = isPhone
+    ? GLASS_LAYOUT_MARGIN.phoneMinPx
+    : safeH * GLASS_LAYOUT_MARGIN.desktopYRatio;
 
   const blockWidth = Math.max(240, safeW - sideMargin * 2);
   const blockHeight = Math.max(240, safeH - vertMargin * 2);

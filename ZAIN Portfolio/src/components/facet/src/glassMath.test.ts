@@ -17,10 +17,10 @@ test('computeLayout produces expected desktop proportions and camera distance', 
   const m = computeLayout(1440, 960);
   assert.equal(m.isPhone, false);
   assert.equal(m.isPortrait, false);
-  // Side margins 5.5% each => 89% width
-  assert.ok(Math.abs(m.blockWidth - 1440 * 0.89) < 1e-6);
-  // Top/bottom margins 8.5% each => 83% height
-  assert.ok(Math.abs(m.blockHeight - 960 * 0.83) < 1e-6);
+  // Side margins 2.75% each => 94.5% width
+  assert.ok(Math.abs(m.blockWidth - 1440 * 0.945) < 1e-6);
+  // Top/bottom margins 4.25% each => 91.5% height
+  assert.ok(Math.abs(m.blockHeight - 960 * 0.915) < 1e-6);
   assert.ok(Math.abs(m.scaleS - m.blockWidth / 1730) < 1e-6);
   assert.equal(m.navGap, 14);
   assert.ok(Math.abs(m.navHeight - m.blockHeight * 0.108) < 1e-6);
@@ -32,12 +32,12 @@ test('computeLayout produces expected desktop proportions and camera distance', 
   assert.ok(Math.abs(visibleHeight - 960) < 1e-6);
 });
 
-test('computeLayout uses 16px margins on phone and flags portrait orientation', () => {
+test('computeLayout uses 8px margins on phone and flags portrait orientation', () => {
   const m = computeLayout(390, 844);
   assert.equal(m.isPhone, true);
   assert.equal(m.isPortrait, true);
-  assert.equal(m.blockWidth, 390 - 32);
-  assert.equal(m.blockHeight, 844 - 32);
+  assert.equal(m.blockWidth, 390 - 16);
+  assert.equal(m.blockHeight, 844 - 16);
 });
 
 test('buildCellPolygons tiles panel area cleanly with CCW non-overlapping cells', () => {

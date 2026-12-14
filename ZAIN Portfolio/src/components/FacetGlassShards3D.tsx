@@ -93,11 +93,11 @@ const FRAME_DETAIL = {
 } as const;
 
 /* The glass sits inside a margin instead of bleeding to the viewport edges:
- * ~5.5% each side horizontally, ~8.5% vertically, never less than 16 px. */
+ * ~2.75% each side horizontally, ~4.25% vertically, never less than 8 px. */
 const FRAME_MARGIN = {
-  x: 0.055,
-  y: 0.085,
-  minPx: 16,
+  x: 0.0275,
+  y: 0.0425,
+  minPx: 8,
 } as const;
 
 const CAMERA_FOV = 30;
