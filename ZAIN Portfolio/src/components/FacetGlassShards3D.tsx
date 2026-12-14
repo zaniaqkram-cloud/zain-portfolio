@@ -109,6 +109,8 @@ const FRAME_MARGIN = {
 
 const CAMERA_FOV = 30;
 const CAMERA_Z = 3.4;
+/** Set to true to restore pointer/hover whole-slab tilt and shard tip animation. */
+const TILT_ENABLED = false;
 const MAX_TILT = 0.06;
 const DRIFT_Z_PX = 7;
 const DRIFT_ROT = 0.009;
@@ -626,8 +628,10 @@ export default function FacetGlassShards3D({
       /* Whole-slab tilt towards the cursor. */
       const nx = pointer.active ? pointer.x * 2 - 1 : 0;
       const ny = pointer.active ? 1 - pointer.y * 2 : 0;
-      const targetX = -ny * (reduceMotion ? 0 : MAX_TILT);
-      const targetY = nx * (reduceMotion ? 0 : MAX_TILT);
+      const targetX =
+        TILT_ENABLED && !reduceMotion ? -ny * MAX_TILT : 0;
+      const targetY =
+        TILT_ENABLED && !reduceMotion ? nx * MAX_TILT : 0;
       const stiffness = 90;
       const damping = 2 * Math.sqrt(stiffness);
       tiltState.vx +=
@@ -677,12 +681,14 @@ export default function FacetGlassShards3D({
         const isHovered = entry === hovered;
 
         const targetLift = isHovered ? entry.liftAmp : 0;
-        const targetTipY = isHovered
-          ? clamp(localX / Math.max(1, entry.halfW), -1, 1) * HOVER_TIP
-          : 0;
-        const targetTipX = isHovered
-          ? -clamp(localY / Math.max(1, entry.halfH), -1, 1) * HOVER_TIP
-          : 0;
+        const targetTipY =
+          TILT_ENABLED && isHovered
+            ? clamp(localX / Math.max(1, entry.halfW), -1, 1) * HOVER_TIP
+            : 0;
+        const targetTipX =
+          TILT_ENABLED && isHovered
+            ? -clamp(localY / Math.max(1, entry.halfH), -1, 1) * HOVER_TIP
+            : 0;
 
         entry.liftSpring = stepSpring(entry.liftSpring, targetLift, dt);
         entry.tipXSpring = stepSpring(entry.tipXSpring, targetTipX, dt);
@@ -731,7 +737,7 @@ export default function FacetGlassShards3D({
         entry.mesh.rotation.set(
           entry.baseTiltX + entry.tipXSpring.value,
           entry.baseTiltY + entry.tipYSpring.value,
-          reduceMotion
+          reduceMotion || !TILT_ENABLED
             ? entry.baseTwist
             : entry.baseTwist +
               Math.sin(time * entry.speed * 0.7 + entry.phase * 1.9) * DRIFT_ROT,
