@@ -1,0 +1,6 @@
+{
+  "name": "Facet",
+  "description": "Real-time material studio — interactive smoked-glass WebGL hero with live Voronoi-like shards, physical iridescence, and shatter transitions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

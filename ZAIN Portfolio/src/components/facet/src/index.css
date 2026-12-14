@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2")
+    format("woff2-variations");
+}
+
+:root {
+  color-scheme: dark;
+  --bg-void: #050507;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #050507;
+  color: #ffffff;
+  font-family: "Inter", "Inter Variable", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Transparent selectable text layer over 3D glass shards */
+.glass-text-layer {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.glass-text-layer *::selection,
+.glass-text-layer::selection {
+  background: rgba(56, 132, 255, 0.38);
+  color: rgba(255, 255, 255, 0.94);
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.94);
+}
+
+.glass-text-layer button,
+.glass-text-layer a {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.glass-text-layer button:focus-visible,
+.glass-text-layer a:focus-visible {
+  outline: 2px solid rgba(185, 171, 255, 0.85);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Definitions view responsive positioning & sizing */
+.definitions-column {
+  position: fixed;
+  left: 32.4%;
+  width: 33.9%;
+  top: calc(35.9% - 1.36vw);
+}
+
+.definitions-title {
+  font-size: 1.36vw;
+  font-weight: 650;
+  letter-spacing: -0.022em;
+  line-height: 1.15;
+  color: #ffffff;
+  margin: 0 0 1.45vw 0;
+}
+
+.definitions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05vw;
+}
+
+.definitions-item {
+  font-size: 0.73vw;
+  line-height: 1.72;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+}
+
+.definitions-item strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  .definitions-column {
+    left: 24px;
+    right: 24px;
+    width: auto;
+    top: 22%;
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+
+  .definitions-title {
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+
+  .definitions-list {
+    gap: 14px;
+  }
+
+  .definitions-item {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+}

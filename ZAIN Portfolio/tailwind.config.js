@@ -7,6 +7,8 @@ export default {
     // dependencies or build output.
     "!./src/components/velaris-hero/node_modules/**",
     "!./src/components/velaris-hero/dist/**",
+    // Standalone `facet` demo project: reference source only, never scanned.
+    "!./src/components/facet/**",
   ],
   theme: {
     extend: {

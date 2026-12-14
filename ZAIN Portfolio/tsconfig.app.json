@@ -29,6 +29,8 @@
   "include": ["src"],
   "exclude": [
     "src/components/velaris-hero/src",
-    "src/components/velaris-hero/vite.config.ts"
+    "src/components/velaris-hero/vite.config.ts",
+    "src/components/facet/src",
+    "src/components/facet/vite.config.ts"
   ]
 }
