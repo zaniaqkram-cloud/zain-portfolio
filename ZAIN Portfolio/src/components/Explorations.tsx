@@ -1,4 +1,5 @@
 import { CircularGallery } from "@/components/ui/circular-gallery-2";
+import ShardAccent from "./ui/ShardAccent";
 
 // Tailored portfolio items pointing to your local public folder assets
 const portfolioItems = [
@@ -50,9 +51,11 @@ export default function VisualPlayground() {
         {/* Eyebrow / Label */}
         <div className="flex items-center gap-4 mb-6">
           <div className="w-8 h-px bg-grey-50/20" />
-          <span className="text-[10px] sm:text-xs text-grey-50/50 uppercase tracking-[0.3em]">
-            Explorations
-          </span>
+          <ShardAccent>
+            <span className="text-[10px] sm:text-xs uppercase tracking-[0.3em]">
+              Explorations
+            </span>
+          </ShardAccent>
           <div className="w-8 h-px bg-grey-50/20" />
         </div>
 

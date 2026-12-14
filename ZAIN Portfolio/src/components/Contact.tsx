@@ -3,6 +3,7 @@ import Hls from "hls.js";
 import gsap from "gsap";
 import { motion } from "framer-motion";
 import RevealText from "./ui/RevealText";
+import ShardAccent from "./ui/ShardAccent";
 
 const HLS_SRC =
   "https://stream.mux.com/Aa02T7oM1wH5Mk5EEVDYhbZ1ChcdhRsS2m1NYyx4Ua1g.m3u8";
@@ -110,9 +111,11 @@ export default function Contact() {
             >
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-8 h-px bg-stroke" />
-                <span className="text-xs text-muted uppercase tracking-[0.3em]">
-                  Contact
-                </span>
+                <ShardAccent>
+                  <span className="text-xs uppercase tracking-[0.3em]">
+                    Contact
+                  </span>
+                </ShardAccent>
               </div>
               <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-body font-light text-text-primary mb-4">
                 <RevealText as="span">Let's work </RevealText>

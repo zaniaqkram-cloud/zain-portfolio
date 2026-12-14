@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import RevealText from "./ui/RevealText";
+import ShardAccent from "./ui/ShardAccent";
 
 const steps = [
   {
@@ -48,9 +49,11 @@ export default function Process() {
         >
           <div className="flex items-center gap-3 mb-4">
             <div className="w-8 h-px bg-stroke" />
-            <span className="text-xs text-muted uppercase tracking-[0.3em]">
-              Process
-            </span>
+            <ShardAccent>
+              <span className="text-xs uppercase tracking-[0.3em]">
+                Process
+              </span>
+            </ShardAccent>
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-5xl font-body font-light text-text-primary">
             <RevealText as="span">How I </RevealText>

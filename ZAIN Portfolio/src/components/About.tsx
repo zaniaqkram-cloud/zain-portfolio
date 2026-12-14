@@ -1,6 +1,7 @@
 import { CometCard } from "./ui/comet-card";
 import { motion } from "framer-motion";
 import RevealText from "./ui/RevealText";
+import ShardAccent from "./ui/ShardAccent";
 
 export default function About() {
   return (
@@ -41,9 +42,11 @@ export default function About() {
           >
             <div className="flex items-center gap-3 mb-4">
               <div className="w-8 h-px bg-stroke" />
-              <span className="text-xs text-muted uppercase tracking-[0.3em]">
-                About
-              </span>
+              <ShardAccent>
+                <span className="text-xs uppercase tracking-[0.3em]">
+                  About
+                </span>
+              </ShardAccent>
             </div>
 
             {/* FIXED HEADING LAYOUT */}

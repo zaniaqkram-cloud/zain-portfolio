@@ -111,6 +111,37 @@ body {
   background-clip: text;
 }
 
+/* Glass eyebrow accent: slow highlight drifting across the shard face.
+ * Runs on the compositor (transform/opacity only) and stops with reduced motion. */
+@keyframes shard-accent-sheen {
+  0% {
+    transform: translateX(-46px);
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.7;
+  }
+  62% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateX(206px);
+    opacity: 0;
+  }
+}
+
+.shard-accent__sheen {
+  animation: shard-accent-sheen 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shard-accent__sheen {
+    animation: none;
+    opacity: 0;
+  }
+}
+
 /* Halftone overlay */
 .halftone {
   background-image: radial-gradient(circle, #000 1px, transparent 1px);
