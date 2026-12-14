@@ -40,23 +40,30 @@ const SHARD_TINTS: readonly string[] = [
   PALETTE.red500,
 ];
 
-/* Smoky glass: dark crimson panes with a crisp bevel rim. Environment
- * reflections stay low so the warm shader remains visible and saturated. */
+/* Clear, glossy glass: low tint opacity keeps the warm backdrop visible,
+ * while clearcoat and transmission give the panes crisp highlights and depth. */
 const MATERIAL = {
-  opacity: 0.42,
-  roughness: 0.22,
+  opacity: 0.48,
+  transmission: 0.58,
+  thickness: 0.12,
+  ior: 1.46,
+  attenuationColor: PALETTE.red800,
+  attenuationDistance: 0.72,
+  roughness: 0.11,
   metalness: 0.02,
-  clearcoat: 0.85,
-  clearcoatRoughness: 0.1,
-  iridescence: 0.08,
+  clearcoat: 0.96,
+  clearcoatRoughness: 0.045,
+  iridescence: 0.03,
   iridescenceIOR: 1.22,
-  iridescenceThickness: [150, 390] as [number, number],
-  envMapIntensity: 0.5,
+  iridescenceThickness: [160, 300] as [number, number],
+  specularIntensity: 1,
+  specularColor: PALETTE.grey50,
+  envMapIntensity: 0.82,
   emissive: PALETTE.red900,
-  emissiveIntensity: 0.1,
+  emissiveIntensity: 0.06,
   /** Extra sheen while a shard is under the cursor (stays warm, no rainbow). */
-  hoverIridescence: 0.2,
-  hoverEnvMapIntensity: 1.15,
+  hoverIridescence: 0.08,
+  hoverEnvMapIntensity: 1.32,
   glowColor: PALETTE.brightOrange,
 } as const;
 
@@ -107,6 +114,12 @@ const DRIFT_Z_PX = 7;
 const DRIFT_ROT = 0.009;
 const HOVER_LIFT_PX = 44;
 const HOVER_TIP = 0.2;
+const SPLAY = {
+  depthPx: 16,
+  tiltX: [-0.018, 0.012, 0.022, -0.012, -0.022],
+  tiltY: [-0.022, -0.008, 0.006, 0.018, 0.024],
+  twist: [-0.012, 0.009, -0.004, 0.011, -0.008],
+} as const;
 
 /* ============================================================================
  * Geometry helpers
@@ -200,6 +213,9 @@ interface ShardEntry {
   uv: Vec2;
   halfW: number;
   halfH: number;
+  baseTiltX: number;
+  baseTiltY: number;
+  baseTwist: number;
 }
 
 export default function FacetGlassShards3D({
@@ -276,10 +292,17 @@ export default function FacetGlassShards3D({
         color: new THREE.Color(tint),
         transparent: true,
         opacity: MATERIAL.opacity,
+        transmission: MATERIAL.transmission,
+        thickness: MATERIAL.thickness,
+        ior: MATERIAL.ior,
+        attenuationColor: new THREE.Color(MATERIAL.attenuationColor),
+        attenuationDistance: MATERIAL.attenuationDistance,
         roughness: MATERIAL.roughness,
         metalness: MATERIAL.metalness,
         clearcoat: MATERIAL.clearcoat,
         clearcoatRoughness: MATERIAL.clearcoatRoughness,
+        specularIntensity: MATERIAL.specularIntensity,
+        specularColor: new THREE.Color(MATERIAL.specularColor),
         iridescence: MATERIAL.iridescence,
         iridescenceIOR: MATERIAL.iridescenceIOR,
         iridescenceThicknessMinimum: MATERIAL.iridescenceThickness[0],
@@ -287,8 +310,8 @@ export default function FacetGlassShards3D({
         envMapIntensity: MATERIAL.envMapIntensity,
         emissive: new THREE.Color(MATERIAL.emissive),
         emissiveIntensity: MATERIAL.emissiveIntensity,
-        side: THREE.FrontSide,
-        depthWrite: true,
+        side: THREE.DoubleSide,
+        depthWrite: false,
       });
 
       material.customProgramCacheKey = () => "facet-glass-glow";
@@ -461,7 +484,12 @@ export default function FacetGlassShards3D({
         const tint = SHARD_TINTS[index % SHARD_TINTS.length];
         const { material, strength } = makeMaterial(tint);
         const mesh = new THREE.Mesh(geometry, material);
-        mesh.position.set(cell.centroid.x, cell.centroid.y, (index % 3) * 12 * worldPerPx);
+        const centeredDepthIndex = index - (cells.length - 1) / 2;
+        mesh.position.set(
+          cell.centroid.x,
+          cell.centroid.y,
+          centeredDepthIndex * SPLAY.depthPx * worldPerPx,
+        );
 
         tiltGroup.add(mesh);
         shardMeshes.push(mesh);
@@ -485,6 +513,9 @@ export default function FacetGlassShards3D({
           },
           halfW,
           halfH,
+          baseTiltX: SPLAY.tiltX[index % SPLAY.tiltX.length],
+          baseTiltY: SPLAY.tiltY[index % SPLAY.tiltY.length],
+          baseTwist: SPLAY.twist[index % SPLAY.twist.length],
         });
       });
     };
@@ -695,11 +726,12 @@ export default function FacetGlassShards3D({
         entry.mesh.position.z = entry.baseZ + drift + entry.liftSpring.value;
         entry.mesh.scale.setScalar(entry.hoverScale);
         entry.mesh.rotation.set(
-          entry.tipXSpring.value,
-          entry.tipYSpring.value,
+          entry.baseTiltX + entry.tipXSpring.value,
+          entry.baseTiltY + entry.tipYSpring.value,
           reduceMotion
-            ? 0
-            : Math.sin(time * entry.speed * 0.7 + entry.phase * 1.9) * DRIFT_ROT,
+            ? entry.baseTwist
+            : entry.baseTwist +
+              Math.sin(time * entry.speed * 0.7 + entry.phase * 1.9) * DRIFT_ROT,
         );
       }
 
