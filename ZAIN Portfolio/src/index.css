@@ -91,6 +91,12 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   font-family: "Inter", sans-serif;
   background-color: hsl(var(--bg));
@@ -127,4 +133,102 @@ body {
 ::-webkit-scrollbar-thumb {
   background: hsl(var(--stroke));
   border-radius: 3px;
+}
+
+/* Print / Save PDF: clean, high-contrast CV output. */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  :root {
+    --bg: 0 0% 100%;
+    --surface: 0 0% 96%;
+    --text: 0 0% 4%;
+    --muted: 0 0% 30%;
+    --stroke: 0 0% 80%;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0a0a0a !important;
+    scroll-behavior: auto !important;
+  }
+
+  nav,
+  video,
+  .no-print,
+  .resume-decor {
+    display: none !important;
+  }
+
+  .app-shell,
+  .resume-page {
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0a0a0a !important;
+    padding: 0 !important;
+  }
+
+  .resume-page * {
+    color: #0a0a0a !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    -webkit-text-fill-color: currentColor !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .resume-page .resume-card {
+    padding: 10px 12px !important;
+    border: 1px solid var(--grey-100) !important;
+    border-radius: 6px !important;
+    break-inside: avoid;
+  }
+
+  .resume-page section {
+    padding-top: 14px !important;
+    padding-bottom: 14px !important;
+  }
+
+  .resume-page article,
+  .resume-page li {
+    break-inside: avoid;
+  }
+
+  .resume-page h1,
+  .resume-page h2,
+  .resume-page h3 {
+    break-after: avoid;
+  }
+
+  .resume-page #beyond .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .resume-page .space-y-9 > * + *,
+  .resume-page .space-y-10 > * + * {
+    margin-top: 14px !important;
+  }
+
+  .resume-page .space-y-3 > * + * {
+    margin-top: 6px !important;
+  }
+
+  .resume-page a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .resume-page .resume-eyebrow svg {
+    display: none !important;
+  }
 }
